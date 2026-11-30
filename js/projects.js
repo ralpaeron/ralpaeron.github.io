@@ -2,19 +2,28 @@
 //  MGA PROJECT MO
 //  Para magdagdag ng bagong project: kopyahin ang buong { ... } block sa ibaba,
 //  idikit sa loob ng [ ] (lagyan ng kuwit sa pagitan), at palitan ang laman.
-//  Ilagay ang mga larawan sa folder na "assets". Ang unang project ang
-//  lalabas na pinakamalaki sa home page.
+//  Ilagay ang mga larawan sa folder na "assets".
+//
+//  highlights      = 3 maikling linya na lalabas sa home page
+//  customersTitle  = heading ng "forCustomers" list (default: "For customers")
+//  ownerTitle      = heading ng "forOwner" list (default: "For the owner")
+//  Kapag walang liveUrl, video, forCustomers, forOwner o note, hindi lang lalabas.
 // ============================================================
 window.PROJECTS = [
   {
     slug: "888-barber-studio",
     title: "888 Barber Studio & Cafe",
     tagline: "Online booking and shop management for a barbershop",
-    status: "Demo project · sample data",
+    status: "Demo project with sample data",
     year: "2026",
     role: "Design and development",
     summary:
       "A booking and management web app for a barbershop. Customers book online in a few taps, and the owner runs bookings, customers and daily sales from one dashboard.",
+    highlights: [
+      "Customers book in four steps and only see open time slots",
+      "One tap turns a finished booking into a sale with a printed receipt",
+      "Loyalty stamp card and automatic booking reminders"
+    ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel", "Installable PWA"],
     liveUrl: "https://barbershop-lac-one.vercel.app",
     cover: "assets/admin-dashboard.jpg",
@@ -48,5 +57,44 @@ window.PROJECTS = [
     ],
     note:
       "Built with care: row-level security on the database, with secret keys kept on the server and never in the browser. Admin actions sit behind a login."
+  },
+  {
+    slug: "gym-management-system",
+    title: "Gym Management System",
+    tagline: "Memberships, QR check-in and payments for a gym",
+    status: "Demo project with sample data",
+    year: "2026",
+    role: "Design and development",
+    summary:
+      "A web app for running a gym's front desk. Staff check members in by scanning a QR code, and the owner tracks memberships, payments and revenue from one dashboard.",
+    highlights: [
+      "Members check in with a live QR code that changes every few seconds",
+      "Payments by cash, GCash or Maya, with receipts and CSV export",
+      "Separate access for admins, staff and trainers"
+    ],
+    stack: ["React", "Vite", "Tailwind CSS", "Supabase", "QR code scanning", "Installable PWA"],
+    cover: "assets/gym-dashboard.jpg",
+    customersTitle: "For members",
+    forCustomers: [
+      "A live QR code on the member's phone that refreshes every few seconds, so a screenshot can't be reused.",
+      "Members without a phone can use a printed QR card.",
+      "Membership status, visits and payments in one place."
+    ],
+    ownerTitle: "For the gym owner and staff",
+    forOwner: [
+      "Dashboard with monthly revenue, active members, check-ins and busiest hours.",
+      "Members list with filters for active, expiring soon and expired.",
+      "Payments by cash, GCash or Maya, with receipt numbers and export to Excel (CSV).",
+      "Cash collected per staff member, to match the drawer at the end of each shift.",
+      "Membership plans, trainer assignment, and an activity log that can't be edited or deleted."
+    ],
+    screens: [
+      { kind: "admin", src: "assets/gym-dashboard.jpg", alt: "Gym dashboard with revenue, active members, check-ins and charts", caption: "Dashboard: revenue, members, check-ins and busiest hours." },
+      { kind: "admin", src: "assets/gym-members.jpg", alt: "Members list with plan and days left for each member", caption: "Members: every plan with days left, and filters for expiring and expired." },
+      { kind: "admin", src: "assets/gym-payments.jpg", alt: "Payments page with totals per payment method and a list of receipts", caption: "Payments: totals per method, cash per staff, and receipts." },
+      { kind: "phone", src: "assets/gym-phone-qr.jpg", alt: "Member's live QR code for check-in", caption: "Member: a live QR code to show at the front desk." }
+    ],
+    note:
+      "Built with care: each role only sees what it needs, and every change to members, payments, plans and settings is recorded with who made it."
   }
 ];

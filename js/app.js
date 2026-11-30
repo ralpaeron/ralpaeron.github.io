@@ -32,7 +32,7 @@
   }
 
   function pretty(url) {
-    return String(url).replace(/^https?:\/\//, "").replace(/\/$/, "");
+    return String(url).replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
   }
 
   function projectHref(p) {
@@ -43,21 +43,24 @@
   function renderProjectList() {
     var box = document.getElementById("project-list");
     if (!box) return;
-    PROJECTS.forEach(function (p) {
+    PROJECTS.forEach(function (p, i) {
       var href = projectHref(p);
       box.appendChild(
-        h("article", { class: "project-card" },
+        h("article", { class: "project" + (i % 2 ? " project-flip" : "") },
           h("a", { class: "project-media", href: href, "aria-label": "View case study: " + p.title },
             h("img", { src: p.cover, alt: "", loading: "lazy" })),
           h("div", { class: "project-body" },
-            h("div", { class: "eyebrow", text: p.status }),
+            h("p", { class: "kicker", text: p.tagline || p.status }),
             h("h3", null, h("a", { href: href, text: p.title })),
             h("p", { class: "muted", text: p.summary }),
-            chips(p.stack),
+            p.highlights && p.highlights.length && h("ul", { class: "ticks" },
+              p.highlights.map(function (t) { return h("li", { text: t }); })),
+            h("p", { class: "stack-line", text: (p.stack || []).join(", ") }),
             h("div", { class: "btn-row" },
               h("a", { class: "btn btn-primary", href: href, text: "View case study" }),
               p.liveUrl && h("a", { class: "btn btn-ghost", href: p.liveUrl, target: "_blank", rel: "noopener", text: "Live demo ↗" })
-            )
+            ),
+            p.status && h("p", { class: "fine", text: p.status })
           )
         )
       );
@@ -117,7 +120,7 @@
 
     box.appendChild(
       h("div", { class: "project-hero" },
-        h("div", { class: "eyebrow", text: p.status }),
+        h("p", { class: "kicker", text: p.status }),
         h("h1", { text: p.title }),
         h("p", { class: "lead", text: p.summary }),
         h("div", { class: "btn-row" },
@@ -150,10 +153,10 @@
       box.appendChild(
         h("div", { class: "two-col" },
           p.forCustomers && p.forCustomers.length && h("div", { class: "panel" },
-            h("h3", { text: "For customers" }),
+            h("h3", { text: p.customersTitle || "For customers" }),
             h("ul", null, p.forCustomers.map(function (t) { return h("li", { text: t }); }))),
           p.forOwner && p.forOwner.length && h("div", { class: "panel" },
-            h("h3", { text: "For the owner" }),
+            h("h3", { text: p.ownerTitle || "For the owner" }),
             h("ul", null, p.forOwner.map(function (t) { return h("li", { text: t }); })))
         )
       );
@@ -179,6 +182,18 @@
 
     if (p.note) box.appendChild(h("div", { class: "callout", text: p.note }));
 
+    // Link to the next project, so visitors keep browsing.
+    if (PROJECTS.length > 1) {
+      var idx = PROJECTS.indexOf(p);
+      var next = PROJECTS[(idx + 1) % PROJECTS.length];
+      box.appendChild(
+        h("a", { class: "next-project", href: projectHref(next) },
+          h("span", { class: "k", text: "Next project" }),
+          h("span", { class: "t", text: next.title }),
+          h("span", { class: "muted", text: next.tagline || next.summary }))
+      );
+    }
+
     box.appendChild(
       h("div", { class: "cta-band" },
         h("h2", { class: "h2", text: "Need something like this?" }),
@@ -191,6 +206,14 @@
   // ---------- Footer year ----------
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
+
+  // ---------- Header line appears after scrolling ----------
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   renderProjectList();
   renderContact();

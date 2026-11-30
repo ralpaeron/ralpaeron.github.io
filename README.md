@@ -6,15 +6,15 @@ Personal portfolio of **Ralp Aeron Alipio**, a web system developer from the Phi
 
 ## Projects
 
-**888 Barber Studio & Cafe** — online booking and shop management for a barbershop (demo project with sample data).
+**888 Barber Studio & Cafe** — online booking and shop management for a barbershop (demo project with sample data). Live demo: https://barbershop-lac-one.vercel.app
 
 - Customers book in four steps and only see open time slots, so there are no double bookings
 - The owner manages bookings, customers, services, barbers and daily sales from one dashboard
 - Built with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel as an installable PWA
 
-**Gym Management System** — memberships, QR check-in and payments for a gym (demo project with sample data).
+**Gym Management System** — memberships, QR check-in and payments for a gym (demo project with sample data). Live demo: https://ralpaeron-gym-management-system.vercel.app
 
-- Members check in with a live QR code that changes every few seconds
+- Members check in with a live QR code that changes every 30 seconds
 - Payments by cash, GCash or Maya, with receipts and CSV export
 - Built with React, Vite, Tailwind CSS and Supabase, with separate access for admins, staff and trainers
 
